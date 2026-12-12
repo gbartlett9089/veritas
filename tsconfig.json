@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "."
+  },
+  "include": [
+    "vitest.config.ts",
+    "packages/**/*.ts",
+    "apps/**/*.ts",
+    "domains/**/*.ts",
+    "benchmarks/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist", "coverage", "lessons"]
+}
