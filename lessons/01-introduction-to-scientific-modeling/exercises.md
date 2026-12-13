@@ -1,6 +1,8 @@
 # Lesson 01: Comprehension exercises
 
-This document records comprehension exercises for Foundational Concept 1. **My original reasoning** is preserved verbatim (with light formatting only). **Mentor feedback** appears in separate sections. Corrections are not silently merged into my answers.
+This document records comprehension exercises for Lesson 01. **My original reasoning** is preserved verbatim (with light formatting only). **Mentor feedback** appears in separate sections. Corrections are not silently merged into my answers.
+
+For Foundational Concept 2 canonical observations M0–M3, see [02-system-boundaries-and-abstraction.md](./02-system-boundaries-and-abstraction.md#physical-components-and-measurement-locations).
 
 For the synthetic dataset and definitions used in Exercise 2, see [01-model-vs-reality.md](./01-model-vs-reality.md#synthetic-educational-dataset).
 
@@ -135,9 +137,172 @@ Rigorous investigation proceeds in order:
 
 ---
 
+# Foundational Concept 2: System boundaries and abstraction
+
+Comprehension exercises for [Physical Systems, Boundary Selection, and Measurement Locations](./02-system-boundaries-and-abstraction.md). Open, closed, and isolated systems are **not** covered here.
+
+---
+
+## Exercise 5: Selecting physical system boundaries
+
+### Scenario
+
+Reported battery energy decrease is **5.0 kWh**. Measured AC energy entering the household is **4.5 kWh** (downstream of external AC conductors unless otherwise stated).
+
+### Questions
+
+1. Select an appropriate boundary for investigating the **inverter**.
+2. Identify energy crossing that boundary.
+3. Explain what changes when the boundary includes the **battery and inverter** (conductors may still be inside or outside depending on placement—state your choice).
+4. Determine whether the observations establish that the inverter **dissipated 0.5 kWh**.
+
+### My original answers
+
+> Breakdown: I am investigating whether the inverter accounts for any of the 0.5 kWh discrepancy. I need to define the physical system boundary with this in mind.
+>
+> 1. My physical boundary would be: external input from battery -> | Inverter (internal system) | -> House hold loads
+> 2. Energy from the battery would be external input into the inverter. Internal flow and transfer between the inverter components would be internal transfer flows of energy. Inverter to house loads would cross the boundary and be considered an external outflow.
+> 3. The battery to inverter energy flow would become internal
+> 4. No it would not. It would only prove that there is a loss somewhere during the flow of energy but we do not know where that dissipation occurred. We cannot say definitively that the loss occurred only in the inverter or only through heat during the flow through wires, etc.
+
+### Mentor feedback
+
+- Correct boundary selection for an **inverter-focused** investigation when DC and AC metering at inverter terminals is available or planned.
+- Correct classification of **internal** versus **external** electrical transfers relative to an inverter-only boundary.
+- **Thermal** energy transfer across the boundary (heat to surroundings) was omitted from the original answer but belongs in a complete boundary accounting story.
+- The **5.0 kWh vs 4.5 kWh** contrast establishes an **apparent end-to-end discrepancy**, not necessarily **physical dissipation** at any single component.
+- **Measurement errors** and **omitted flows** remain competing explanations.
+- The initial **AC measurement at the household** must not be silently treated as equivalent to **inverter AC output terminals (M3)** if intervening AC wiring exists; location matters for attribution.
+
+---
+
+## Exercise 6: Localizing discrepancies using additional measurements
+
+### Scenario
+
+- Reported battery energy decrease: **5.0 kWh**.
+- Inverter DC input energy: **4.8 kWh**.
+- Inverter AC output energy: **4.5 kWh**.
+
+### Questions
+
+1. What discrepancy can be localized to the inverter using these observations?
+2. What is the observed residual for the **inverter-only** boundary (DC input at inverter vs AC output at inverter)?
+3. How do the added DC and AC measurements change the investigation compared with a coarse battery-vs-household contrast?
+4. Is the evidence sufficient to conclude that physical dissipation occurred **in the inverter**? What would you measure or verify next?
+
+### My original answers
+
+> 1. 0 kWh - Nothing tells me theres a discrepancy at this boundary that starts and ends at the inverter
+> 2. 0.3 kWh
+> 3. Im not sure where the assumed boundary is for this question but we have improved it by adding more precise measurements with the CD and AC meters and the inverter and output wires from the inverter. I would actually put the AC meter right at the output of the inverter and the DC meter right at the start of the inverter if we are truly trying to isolate and test just the inverter. I wouldn't include any of the cables. This assumes we are just investigating the inverter
+> 4. No. I would want to put the DC meter right at output of the inverter. I would also want to measure heat coming directly off the inverter. I would also question and need to double check whether my meters are accurate and calibrated.
+
+### Mentor feedback
+
+- **Inverter-only** observed residual (DC in minus AC out at inverter terminals): **0.3 kWh**.
+- **Battery plus external DC conductors** residual when M0, M1, and M2 are available: **0.2 kWh** (not asked explicitly in the learner numbering but required for full localization).
+- The learner initially answered **0 kWh** to question 1 because the question was read as **inverter-only** scope; clarify which boundary each question names.
+- The learner briefly wrote **DC meter at output of the inverter** in question 4; inverter **input** is DC and **output** is AC—terminal roles matter.
+- Additional measurements improve **identifiability** and **localization**; they do not automatically improve **instrument precision**.
+- **Independent thermal** measurements and **instrument calibration** are important competing-hypothesis controls.
+- **Changes in internal stored energy** (temperature rise) must be considered, not only instantaneous heat flux.
+
+### My follow-up critique (diagrams)
+
+> Your diagrams need to be more thorough and descriptive. Are we including the wires or not? Where exactly are the meters placed.
+
+This critique prompted improved experimental definitions and visualization conventions in [02-system-boundaries-and-abstraction.md](./02-system-boundaries-and-abstraction.md#scientific-rigor-and-diagram-clarity).
+
+---
+
+## Exercise 7: Explicit boundaries and subsystem composability
+
+### Scenario
+
+Use the canonical M0–M3 observations from [02-system-boundaries-and-abstraction.md](./02-system-boundaries-and-abstraction.md#observation-table).
+
+### Questions
+
+**A.** Compute observed residuals for:
+
+- Battery only
+- DC conductors only
+- Inverter only
+- Battery + DC conductors
+- Battery + DC conductors + inverter
+
+**B.** Do subsystem residuals sum to the aggregate battery-through-inverter residual? Why?
+
+### My original answers
+
+> Battery only: .1 kWh
+> DC cables only: .1 kWh
+> Inverter only: .3 kWh
+> Battery + DC cables: .2 kWh
+> Battery + cables + inverter: .5 kWh
+> Question B: Yes due to the law of conservation of energy
+
+### Mentor feedback
+
+- All numerical calculations are **correct**.
+- The immediate reason the residuals sum to the aggregate residual is **cancellation of intermediate terms** (telescoping sum), given compatible subsystem definitions sharing interface measurements.
+- **Conservation of energy** is the physical foundation for expecting a coherent total account when **all** relevant physical terms are included, but the telescoping identity holds as **algebra** even when measurements are invalid.
+
+---
+
+## Exercise 8: Faulty intermediate measurements
+
+### Scenario
+
+Use M0, M1, and M3 unchanged. Replace M2 with a **faulty** reading **4.6 kWh** (true underlying transfer remains **4.8 kWh**). Physical behavior is unchanged.
+
+### Questions
+
+**A.** Recompute residuals for each boundary in Exercise 7.
+
+**B.** Do the DC and inverter subsystem residuals still sum to the same aggregate contrast?
+
+**C.** Can aggregate reconciliation alone establish that measurements are reliable?
+
+**D.** Has conservation of energy been violated in the **stipulated physical world**?
+
+### My original answers
+
+> Question A:
+> Battery only: .1 kWh
+> DC cables only: .3 kWh
+> Inverter only: .1 kWh
+> Combined system: .5 kWh
+>
+> Question B — Composability:
+> Yes they do due to a telescoping sum.
+>
+> Question C — Measurement reliability:
+> No we cannot. Even though mathematically we are seeing the numbers reconcile, it's like saying we have a balanced checkbook but with totally wrong numbers
+>
+> Question D — Physical principles:
+> No it has not. All energy is account for during the flow from M0 -> M3.
+
+### Mentor feedback
+
+- All numerical calculations are **correct**.
+- The telescoping sum explanation is **correct**.
+- The **checkbook analogy** correctly distinguishes mathematical consistency from measurement validity.
+- For question **D**, the **stipulated scenario** holds physical behavior fixed while only the **reported** M2 changes, so conservation in the physical world is not violated.
+- Justification needs refinement: **not all physical energy transfers** have been **independently accounted for** in the electrical bookkeeping alone (thermal terms, internal accumulation).
+- **Arithmetic reconciliation alone** does not establish **physical completeness** or **measurement accuracy**.
+
+### Comprehension checkpoint
+
+**Status:** Successfully completed for Foundational Concept 2, Part 1 (boundaries and measurement locations).
+
+---
+
 ## Navigation
 
 - [Lesson README](./README.md)
-- [Core concepts](./01-model-vs-reality.md)
+- [Foundational Concept 1](./01-model-vs-reality.md)
+- [Foundational Concept 2 (Part 1)](./02-system-boundaries-and-abstraction.md)
 - [Research notes](./research-notes.md)
 - [Engineering implications](./engineering-implications.md)

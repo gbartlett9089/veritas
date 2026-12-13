@@ -4,7 +4,9 @@
 
 This lesson develops the conceptual foundation for Veritas work on a simulated off-grid solar and battery energy system. The focus is not yet on writing production code. The focus is on what a scientific model is, what it is allowed to omit, and how modeling choices connect to hypotheses, experiments, and evidence.
 
-Foundational Concept 1 (**The Model Is Not the System**) is complete. The rest of Lesson 01 remains in progress.
+Foundational Concept 1 (**The Model Is Not the System**) is complete.
+
+Foundational Concept 2 (**System Boundaries and Abstraction**) is **in progress**. The section **Physical Systems, Boundary Selection, and Measurement Locations** is complete; **Open, Closed, and Isolated Physical Systems** is next.
 
 ## Learning objectives
 
@@ -35,7 +37,9 @@ No formal background in physical sciences or scientific computing is assumed. Te
 | Topic | Status |
 | --- | --- |
 | Foundational Concept 1: The Model Is Not the System | Complete |
-| Foundational Concept 2: System Boundaries and Abstraction | Not started |
+| Physical systems, boundary selection, and measurement locations (Concept 2, Part 1) | Complete |
+| Open, closed, and isolated physical systems (Concept 2, Part 2) | Next — not started |
+| Foundational Concept 2: System Boundaries and Abstraction (overall) | In progress |
 | Model Inputs, Outputs, State, Parameters, and Assumptions | Not started |
 | Temporal Modeling and System Dynamics | Not started |
 | Model Predictions and Observations | Not started |
@@ -44,13 +48,14 @@ No formal background in physical sciences or scientific computing is assumed. Te
 | Practical Computational Exercises | Not started |
 | Implementation Specification | Not started |
 
-**Lesson status:** In progress (Foundational Concept 1 only).
+**Lesson status:** In progress (Foundational Concept 1 complete; Foundational Concept 2 started).
 
 ## Supporting documentation
 
 | Document | Purpose |
 | --- | --- |
 | [01-model-vs-reality.md](./01-model-vs-reality.md) | Core teaching material for Foundational Concept 1 |
+| [02-system-boundaries-and-abstraction.md](./02-system-boundaries-and-abstraction.md) | Concept 2 (Part 1): boundaries, measurements, composability |
 | [exercises.md](./exercises.md) | Comprehension exercises with original reasoning and mentor feedback |
 | [research-notes.md](./research-notes.md) | Durable scientific insights distilled from the lesson |
 | [engineering-implications.md](./engineering-implications.md) | Provisional requirements for future Veritas capabilities |

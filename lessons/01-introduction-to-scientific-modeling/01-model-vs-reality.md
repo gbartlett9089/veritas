@@ -49,7 +49,7 @@ flowchart LR
 
 ### Energy balance (physical principle)
 
-For a closed system boundary where energy is accounted consistently, **conservation of energy** is an established physical principle. A common bookkeeping form over an interval is:
+When **every relevant** energy transfer across the chosen boundary and change in stored energy inside the boundary are included in the account, **conservation of energy** is an established physical principle. That requirement applies whether the investigator later classifies the system as open, closed, or isolated; this concept does not yet teach that formal classification. A common bookkeeping form over an interval is:
 
 $$
 E_{end} = E_{start} + E_{in} - E_{out}
@@ -174,7 +174,7 @@ The table below is **synthetic educational data**, not measurements from a physi
 | 4 | 10 | 4 | 6 | 5.6 | 0.4 |
 | 5 | 10 | 5 | 5 | 4.5 | 0.5 |
 
-The **naive prediction** uses $E_{end} = E_{start} - E_{load}$ with no explicit loss term. **Unexplained depletion** is predicted remaining minus observed remaining (equivalently, extra energy that must leave the store to reconcile observation with the naive model).
+The **naive prediction** uses $E_{end} = E_{start} - E_{load}$ with no explicit loss term. **Unexplained depletion** is predicted remaining minus observed remaining. Under the naive model alone, that gap is **bookkeeping**: something must account for the difference (conversion losses, unmodeled outflows, measurement bias, or other terms), but the table column does **not** by itself establish where energy went physically or that it left the battery boundary as a particular form. See [system boundaries](./02-system-boundaries-and-abstraction.md) for residuals versus dissipation.
 
 For this synthetic set:
 
@@ -274,6 +274,7 @@ Design questions for Veritas-style investigations include: **What would SOC-depe
 
 ## Further reading in this lesson
 
+- [Foundational Concept 2 (Part 1): System boundaries](./02-system-boundaries-and-abstraction.md)
 - [Exercises and mentor feedback](./exercises.md)
 - [Research notes](./research-notes.md)
 - [Provisional engineering implications](./engineering-implications.md)

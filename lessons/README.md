@@ -25,7 +25,7 @@ The curriculum below is preliminary and provisional. It will evolve as the proje
 
 | Lesson | Directory | Status |
 | --- | --- | --- |
-| 01 Scientific modeling | [01-introduction-to-scientific-modeling](./01-introduction-to-scientific-modeling/README.md) | In progress — Foundational Concept 1 complete |
+| 01 Scientific modeling | [01-introduction-to-scientific-modeling](./01-introduction-to-scientific-modeling/README.md) | In progress — Concept 1 complete; Concept 2 Part 1 complete |
 
 ## Expected lesson contents
 
