@@ -21,7 +21,11 @@ The curriculum below is preliminary and provisional. It will evolve as the proje
 | 11 | Adaptive decision-making | Investigation policy |
 | 12 | Generalization | Second scientific domain |
 
-Individual lesson content is intentionally absent in Milestone 0.
+## Lesson modules
+
+| Lesson | Directory | Status |
+| --- | --- | --- |
+| 01 Scientific modeling | [01-introduction-to-scientific-modeling](./01-introduction-to-scientific-modeling/README.md) | In progress — Foundational Concept 1 complete |
 
 ## Expected lesson contents
 
@@ -47,4 +51,4 @@ Each future lesson should contain:
 
 ## Status
 
-No lesson directories or lesson exercises have been created yet.
+Lesson 01 documentation has begun. See [01-introduction-to-scientific-modeling](./01-introduction-to-scientific-modeling/README.md) for the current completion record.
