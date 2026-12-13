@@ -186,10 +186,10 @@ Reported battery energy decrease is **5.0 kWh**. Measured AC energy entering the
 
 ### Questions
 
-1. What discrepancy can be localized to the inverter using these observations?
-2. What is the observed residual for the **inverter-only** boundary (DC input at inverter vs AC output at inverter)?
-3. How do the added DC and AC measurements change the investigation compared with a coarse battery-vs-household contrast?
-4. Is the evidence sufficient to conclude that physical dissipation occurred **in the inverter**? What would you measure or verify next?
+1. If we draw a boundary around only the inverter, what is the observed energy discrepancy within that boundary?
+2. If we draw a boundary around only the battery and its connecting cables up to the inverter input terminals, what is the observed discrepancy?
+3. Have we improved our ability to identify where the original 0.5 kWh discrepancy originates? Why?
+4. Can we now definitively conclude that the inverter transformed 0.3 kWh of electrical energy into heat? What additional assumptions or measurements would we need to make that conclusion?
 
 ### My original answers
 
@@ -200,13 +200,10 @@ Reported battery energy decrease is **5.0 kWh**. Measured AC energy entering the
 
 ### Mentor feedback
 
-- **Inverter-only** observed residual (DC in minus AC out at inverter terminals): **0.3 kWh**.
-- **Battery plus external DC conductors** residual when M0, M1, and M2 are available: **0.2 kWh** (not asked explicitly in the learner numbering but required for full localization).
-- The learner initially answered **0 kWh** to question 1 because the question was read as **inverter-only** scope; clarify which boundary each question names.
-- The learner briefly wrote **DC meter at output of the inverter** in question 4; inverter **input** is DC and **output** is AC—terminal roles matter.
-- Additional measurements improve **identifiability** and **localization**; they do not automatically improve **instrument precision**.
-- **Independent thermal** measurements and **instrument calibration** are important competing-hypothesis controls.
-- **Changes in internal stored energy** (temperature rise) must be considered, not only instantaneous heat flux.
+- **Question 1 (inverter-only boundary):** Correct observed residual is **0.3 kWh** (4.8 kWh DC in − 4.5 kWh AC out at inverter terminals). The learner’s answer **0 kWh** was **incorrect**.
+- **Question 2 (battery and connecting cables through inverter DC input):** Correct observed residual is **0.2 kWh** using reported stored-energy decrease and inverter DC input: **5.0 kWh − 4.8 kWh**. The learner’s answer **0.3 kWh** was **incorrect** (that value matches the inverter-only residual, not this boundary). This contrast uses **M0 and M2**; **M1** is not required unless the battery and conductor segments are decomposed separately.
+- **Question 3:** Additional terminal measurements improve **localization** of where discrepancies appear along the chain; they do not by themselves prove **mechanism** or **measurement accuracy**.
+- **Question 4:** A **0.3 kWh** inverter-segment electrical residual does **not** definitively establish that **0.3 kWh** became **heat**; conversion to **internal thermal energy**, boundary **heat transfer**, **measurement error**, and omitted terms remain alternatives. The learner correctly answered **no**; prefer DC metering at the **inverter input** (not “DC at inverter output”). **Calibration**, **thermal** evidence, and **internal energy accumulation** would be needed for a stronger heat claim.
 
 ### My follow-up critique (diagrams)
 
@@ -259,9 +256,14 @@ Use M0, M1, and M3 unchanged. Replace M2 with a **faulty** reading **4.6 kWh** (
 
 ### Questions
 
-**A.** Recompute residuals for each boundary in Exercise 7.
+**A.** Recompute observed residuals for:
 
-**B.** Do the DC and inverter subsystem residuals still sum to the same aggregate contrast?
+- Battery only
+- DC cables only
+- Inverter only
+- Combined battery, cables, and inverter
+
+**B.** Do all individual subsystem discrepancies still sum to the combined system discrepancy despite the faulty measurement?
 
 **C.** Can aggregate reconciliation alone establish that measurements are reliable?
 

@@ -37,12 +37,41 @@ The same hardware can support multiple legitimate system definitions. None of th
 
 Changing the boundary changes the **classification** of the same physical energy transfer.
 
-| Boundary choice | Battery → inverter electrical transfer |
+| Boundary choice | Battery ↔ inverter path (electrical) |
 | --- | --- |
 | **Inverter only** | **External input** crossing the inverter boundary from the surroundings (battery and cables are outside). |
-| **Battery + inverter (conductors excluded)** | **External input** at the battery side and **external output** at the inverter AC side if loads are outside; the DC link may still be partly outside depending on exactly where meters sit. |
+| **Battery + inverter (conductors excluded)** | See **disconnected boundary** below—not a single continuous external “input” at the battery side. |
 | **Battery + external DC conductors + inverter** | Electrical transfer from battery terminals through the external DC conductors to inverter DC input is **internal** to the combined system (it appears on both sides of adjacent subsystem balances with opposite sign). |
 | **External DC conductors only** | Electrical energy entering one end and leaving the other are **boundary-crossing** transfers relative to the cable subsystem. |
+
+### Disconnected boundaries (battery + inverter, conductors excluded)
+
+A selected physical system may consist of **more than one physically separate region**. The battery and inverter remain distinct volumes; only the **definition** groups them into one system for a particular question. The **external DC conductors** are in the **surroundings**, not inside that selection.
+
+For this boundary choice:
+
+- Electrical energy **exits** the selected system at the **battery DC output terminals (M1)**.
+- Energy **travels through** the external DC conductors (surroundings).
+- Electrical energy **re-enters** the selected system at the **inverter DC input terminals (M2)**.
+- Electrical energy **exits** the selected system at the **inverter AC output terminals (M3)** if loads and AC wiring are outside.
+
+The path M1 → conductors → M2 is **not** internal to this system. It is **two boundary crossings** (out at M1, in at M2) separated by surroundings. That differs from incorrectly describing a single external input at the battery side while ignoring the gap.
+
+**Measurement placement vs system membership.** Which components belong to the system is fixed by the **boundary definition**. **Meters** report what crosses **their** locations; placing a meter does not by itself redefine inclusion. An investigator must align bookkeeping with both the chosen boundary and where each observation was taken.
+
+```mermaid
+flowchart LR
+    subgraph selected [Selected system: battery plus inverter, DC conductors excluded]
+        BAT[Battery]
+        INV[Inverter]
+    end
+    subgraph surroundings [Surroundings]
+        DC[External DC conductors]
+    end
+    BAT -->|"electrical exit at M1"| DC
+    DC -->|"electrical entry at M2"| INV
+    INV -->|"electrical exit at M3"| OUT[Loads and AC wiring outside]
+```
 
 ### Accounting analogy
 
@@ -150,7 +179,7 @@ Using the canonical values:
 | Battery + DC conductors | $E_0 - E_2$ | 0.2 |
 | Battery + DC conductors + inverter | $E_0 - E_3$ | 0.5 |
 
-Compare also to **battery-only discrepancy vs household** if only M0 and downstream AC load metering existed: $5.0 - 4.5 = 0.5$ kWh **localizes neither** the battery–terminal gap, DC segment, nor inverter segment without the intermediate meters.
+Compare also to the **aggregate battery-to-household energy discrepancy** if only M0 and downstream AC load metering existed: $5.0 - 4.5 = 0.5$ kWh **localizes neither** the battery–terminal gap, DC segment, nor inverter segment without the intermediate meters.
 
 ### What residuals do not prove
 
@@ -169,13 +198,21 @@ Competing explanations always remain in play until ruled out with **independent*
 | **Internal energy accumulation** | Device temperature rising—energy stored **inside** the boundary as thermal internal energy |
 | **Incorrect measurement assumptions** | Treating M0 as if it were measured at the same interface as M1 |
 
-### Thermal accumulation versus heat transfer
+### Electrical conversion, internal thermal energy, and boundary heat transfer
 
-When electrical energy is converted to heat **inside** a component, that energy may **raise internal thermal energy** (temperature increases) rather than immediately appearing as **heat transferred across the system boundary** to the surroundings.
+When electrical energy is **transformed into thermal form inside** a component, that energy may **increase internal thermal energy** (for example temperature rise) rather than immediately appearing as **heat transferred across the system boundary**.
 
-**Educational illustration (not an experimental result):** an inverter cabinet might warm from **20°C to 50°C** during operation. That temperature rise represents **accumulated internal thermal energy** relative to the starting state. Only **heat flux across the boundary** counts as $E_{out}$ in a thermal-aware balance—and even that requires defining whether the boundary is the **electronics**, the **enclosure surface**, or a **control volume** including air gaps.
+These are related but distinct bookkept quantities at the lesson’s level of detail:
 
-Do **not** equate every unaccounted kilowatt-hour of electrical bookkeeping with **heat leaving** the system instantaneously.
+| Idea | Typical quantity | Role in this lesson |
+| --- | --- | --- |
+| **Electrical energy converted internally** | Energy (kWh) no longer in electrical form inside the boundary | May raise **stored internal thermal energy** |
+| **Accumulated internal thermal energy change** | Energy (kWh) associated with temperature rise of mass inside the boundary | Not the same as electrical residual unless a full balance is written |
+| **Heat transfer across the boundary** | Energy (kWh) transferred by heat during the interval; **heat flux** is the corresponding **rate** (power) | Boundary-crossing term in a thermal-aware balance |
+
+**Educational illustration (not an experimental result):** an inverter cabinet might warm from **20°C to 50°C** during operation. That warming implies **additional internal thermal energy** stored in the cabinet relative to the start of the interval. **Heat leaving** the boundary to the surroundings is a separate term: it depends on **heat flux** integrated over time (or an equivalent energy accounting), and on whether the boundary is the **electronics**, the **enclosure surface**, or a **control volume** including air gaps.
+
+Do **not** equate every unaccounted kilowatt-hour of **electrical** bookkeeping with **heat transferred outward** instantaneously, nor with **conversion to internal thermal energy** without independent thermal evidence.
 
 ## Composability and telescoping sums
 
@@ -262,7 +299,7 @@ Sufficiently large $\epsilon$ can make **one** subsystem residual **negative** w
 
 ### Balanced checkbook analogy (learner)
 
-Reconciliation can succeed **arithmetically** while individual line items are wrong—the ledger balances with incorrect transactions. Mathematical consistency is necessary for trust but **not sufficient** for measurement validity.
+Reconciliation can succeed **arithmetically** while individual line items are wrong—the ledger balances with incorrect transactions. **Raw measurements** can also show residuals because of **uncertainty, noise, and incomplete accounting** without any deliberate fault. **Mathematical reconciliation is insufficient** to independently establish **measurement validity**; a consistent sum does not prove that each meter read the truth.
 
 ## Three distinct forms of validity
 

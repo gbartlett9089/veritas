@@ -113,7 +113,7 @@ flowchart TD
 
 **Illustrative future Veritas behavior.** Warn when efficiency and sensor-scale bias are **jointly unidentifiable** from remaining-energy data alone.
 
-**Concept 2 extension.** Flag faults on **shared intermediate meters** that **cancel in aggregate** residuals (see [Hidden Intermediate Sensor Bias](#hidden-intermediate-sensor-bias-benchmark-candidate)).
+**Concept 2 extension.** Flag faults on **shared intermediate meters** that **cancel in aggregate** residuals (see [Hidden Intermediate Sensor Bias](#hidden-intermediate-sensor-bias)).
 
 **Limitations.** Formal identifiability analysis may need symbolic or numerical tooling not yet chosen.
 
